@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX MOTORS - Car Showroom</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo" onclick="showSection('home')">
+                <span class="logo-main">APEX</span>
+                <span class="logo-sub">MOTORS</span>
+            </a>
+
+            <!-- أزرار الدخول والتسجيل -->
+            <div class="auth-buttons" id="auth-buttons">
+                <button class="btn btn-outline-primary" onclick="showSection('login')">Login</button>
+                <button class="btn btn-outline-success" onclick="showSection('register')">Register</button>
+            </div>
+
+            <!-- بيانات المستخدم والسلة بعد الدخول -->
+            <div class="user-controls hidden" id="user-controls">
+                <span class="user-greeting" id="user-greeting">Hello, User</span>
+
+                <div class="cart-wrapper">
+                    <div class="cart-icon" id="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge" id="cart-count">0</span>
+                    </div>
+
+                    <div class="cart-dropdown hidden" id="cart-dropdown">
+                        <div class="cart-dropdown-items" id="cart-dropdown-items"></div>
+                        <button class="btn-light-full" onclick="showSection('cart')">View All Products</button>
+                    </div>
+                </div>
+
+                <button class="btn btn-outline-danger" id="logout-btn">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- القسم الأول: الصفحة الرئيسية (البحث + عرض السيارات) -->
+    <main id="home-section" class="container">
+        <section class="search-section">
+            <select id="search-type" class="search-select">
+                <option value="name">Search by Car Name</option>
+                <option value="category">Search by Category</option>
+            </select>
+            <input type="text" id="search-input" class="search-input" placeholder="Search...">
+            <button id="search-btn" class="btn btn-dark">Search</button>
+        </section>
+
+        <div class="products-grid" id="products-grid"></div>
+    </main>
+
+    <!-- القسم الثاني: تسجيل الدخول -->
+    <section id="login-section" class="auth-container hidden">
+        <div class="auth-card">
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" placeholder="Enter email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter password" required>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" id="remember-me">
+                    <label for="remember-me">Remember Me</label>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+            <p class="auth-switch">Don't have an account? <a href="#" onclick="showSection('register')">Register</a></p>
+        </div>
+    </section>
+
+    <!-- القسم الثالث: إنشاء حساب -->
+    <section id="register-section" class="auth-container hidden">
+        <div class="auth-card">
+            <form id="register-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reg-fname">First Name</label>
+                        <input type="text" id="reg-fname" placeholder="Enter first name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-lname">Last Name</label>
+                        <input type="text" id="reg-lname" placeholder="Enter last name" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email</label>
+                    <input type="email" id="reg-email" placeholder="Enter email" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Register</button>
+            </form>
+            <p class="auth-switch">Have an account? <a href="#" onclick="showSection('login')">Login</a></p>
+        </div>
+    </section>
+
+    <!-- القسم الرابع: السلة والمفضلة -->
+    <section id="cart-section" class="container cart-page hidden">
+        <div class="cart-items-grid" id="cart-page-items"></div>
+
+        <div class="total-price-box">
+            <h2>Total Price: $<span id="total-price">0.00</span></h2>
+        </div>
+
+        <hr class="section-divider">
+
+        <div class="favorites-section">
+            <h2 class="section-title">Favorite Items</h2>
+            <div class="favorites-grid" id="favorites-page-items"></div>
+        </div>
+    </section>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
